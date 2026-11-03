@@ -1,0 +1,665 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,
+citecolor=green!35!black,urlcolor=blue!45!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sphere}{\mathbb S}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\indminus}{\operatorname{ind}_{-}}
+\newcommand{\bform}{\mathfrak b}
+
+\title{The Fourth Consecutive Dirichlet Eigenvalue Ratio}
+\date{Draft proof obtained with the assistance of ChatGPT on September 11, 2026.}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+Let $D\subset\R^N$ be a nonempty bounded open set, where $N\ge2$.
+We write $\lambda_1(D)\le\lambda_2(D)\le\cdots$ for the eigenvalues
+of the Dirichlet Laplacian, counted with multiplicity. We use the
+variational realization on $H_0^1(D)$, the closure of $C_c^\infty(D)$
+in $H^1(D)$. Throughout, a domain is a nonempty connected open set.
+For a bounded domain $\Omega$, the first eigenvalue is simple and its
+eigenfunction can be chosen strictly positive in $\Omega$.
+We write $B_R(y):=\{x\in\R^N:|x-y|<R\}$ and $B_R:=B_R(0)$.
+Define $C_N:=j_{N/2,1}^2/j_{N/2-1,1}^2$,
+where $j_{\nu,k}$ denotes the $k$th positive zero of the Bessel
+function $J_\nu$ of the first kind. Thus
+$C_N=\lambda_2(B)/\lambda_1(B)$ for every ball $B\subset\R^N$.
+
+\begin{theorem}\label{thm:main}
+For every bounded domain $\Omega\subset\R^N$, $N\ge2$,
+\[
+ \lambda_5(\Omega)<C_N\lambda_4(\Omega).
+\]
+\end{theorem}
+
+The sharp Payne--P\'olya--Weinberger inequality of Ashbaugh and
+Benguria \cite{AB1992} states that
+\begin{equation}\label{eq:ppw}
+ \lambda_2(D)\le C_N\lambda_1(D).
+\end{equation}
+
+\section{Localization and equality in the PPW inequality}
+\label{sec:localization}
+
+In this section and Section~\ref{sec:fourth}, function spaces are real.
+All integrals are with respect to Lebesgue measure.
+We identify $H_0^1(D)$ with its zero extension to $H^1(\R^N)$
+whenever two domains are compared. In particular, inclusions and
+equalities between such spaces always refer to their zero extensions.
+On a fixed ambient domain $\Omega$, write
+\[
+ q(v,w):=\int_\Omega\nabla v\cdot\nabla w,
+ \qquad \ip{v}{w}:=\int_\Omega vw,
+ \qquad
+ \mathcal R(v):=\frac{q(v,v)}{\norm{v}_2^2}\quad(v\ne0).
+\]
+Here $\norm{\cdot}_2$ is the $L^2$ norm.
+We abbreviate $q[v]:=q(v,v)$, and use sums of component energies
+for vector-valued functions. In vector integrands,
+$\langle\cdot,\cdot\rangle$ denotes the pointwise Euclidean
+inner product. Eigenvalues without a displayed domain refer to
+$\Omega$. We use the same notation for functions supported on
+a subdomain.
+
+We use the equality case of \eqref{eq:ppw} in the following form.
+If $D$ is connected and $\lambda_2(D)=C_N\lambda_1(D)$, then the
+zero extension of its positive normalized first eigenfunction agrees
+with the zero extension of the normalized first eigenfunction of a
+ball. This is the eigenfunction formulation of the equality case in
+\cite{AB1992,AB1992second}; see the rearrangement proof in
+\cite[Sections~6.2--6.4]{BLL2012}.
+
+We recall why this formulation does not require boundary regularity.
+Let $f$ be the zero-extended ground state and let $z$ be the normalized
+ground state of the comparison ball, chosen to have first eigenvalue
+$\lambda_1(D)$. In the classical proof, $g$ is the quotient of the
+radial factors of a second and a first ball eigenfunction, extended
+constantly beyond the ball, and
+$\omega(r):=g'(r)^2+(N-1)g(r)^2/r^2$ is strictly decreasing for $r>0$.
+After a translation, the proof gives the chain
+\[
+ \begin{aligned}
+ \lambda_2(D)-\lambda_1(D)
+ &\le
+ \frac{\int_{\R^N}\omega(|x|)f^2}
+      {\int_{\R^N}g(|x|)^2f^2}\\
+ &\le
+ \frac{\int_{\R^N}\omega(|x|)(f^*)^2}
+      {\int_{\R^N}g(|x|)^2(f^*)^2}
+ \le
+ \frac{\int_{\R^N}\omega(|x|)z^2}
+      {\int_{\R^N}g(|x|)^2z^2},
+ \end{aligned}
+\]
+where $f^*$ is the spherically symmetric decreasing rearrangement of
+$f$. The final quotient equals $(C_N-1)\lambda_1(D)$. Equality in
+the weighted rearrangement, with strictly decreasing weight $\omega$,
+forces $f=f^*$ almost everywhere. Equality in the last comparison,
+using Chiti's comparison \cite{Chiti1982,Chiti1983} and
+$\norm{f^*}_2=\norm{z}_2$, forces $f^*=z$ almost everywhere.
+More explicitly, $z^2-(f^*)^2$ is nonnegative before a crossing
+radius and nonpositive afterwards, and its integral is zero.
+Subtracting the value of the strictly decreasing weight at that
+radius shows that equality in the weighted integral is possible
+only if this difference vanishes almost everywhere.
+The variational steps use only $H_0^1(D)$ approximation and smooth
+multipliers; the rearrangement steps concern zero-extended Sobolev
+functions. Thus the argument identifies the ground state without
+asserting that an irregular open set is literally a ball.
+The distinction between connected and disconnected equality cases
+is also discussed in \cite{BDP2017}.
+
+For later use, if a connected open set $D$ has such a ground state on
+a ball $B$, then
+\begin{equation}\label{eq:form-ball}
+ H_0^1(D)=H_0^1(B).
+\end{equation}
+Indeed, interior continuity and positivity of the ground state
+show that $D\subset B$: an open set meeting the complement of
+$B$ would contain an open subset outside its closure, where the
+zero-extended ball ground state vanishes.
+For $\eta\in C_c^\infty(B)$, divide $\eta$ by the positive ball ground
+state on its compact support and multiply the ground state on $D$ by
+the resulting smooth multiplier. Its zero extension is $\eta$.
+Density gives the reverse inclusion in \eqref{eq:form-ball}.
+
+We first record the Sobolev localization used throughout the proof.
+These facts are also part of the general nodal-domain framework in
+\cite{KS2020}.
+
+\begin{lemma}\label{lem:parts}
+Let $v\in H_0^1(\Omega)\cap C(\Omega)$, and set
+\[
+ v_+:=\max\{v,0\},\qquad
+ v_-:=\max\{-v,0\},\qquad
+ D_\pm(v):=\{x\in\Omega:\ \pm v(x)>0\}.
+\]
+Then $v_\pm\in H_0^1(D_\pm(v))$.
+\end{lemma}
+
+\begin{proof}
+Let $f\in H_0^1(\Omega)\cap C(\Omega)$ be nonnegative, and put
+$D:=\{f>0\}$. Choose $f_k\in C_c^\infty(\Omega)$ converging to $f$
+in $H^1$. For $\varepsilon>0$, the function
+\[
+ w_{k,\varepsilon}
+ :=\min\{(f-\varepsilon)_+,(f_k)_+\}
+\]
+has support in the compact subset
+$\operatorname{supp}f_k\cap\{f\ge\varepsilon\}$ of $D$.
+A compactly supported $H^1$ function in an open set belongs to its
+$H_0^1$ space, by mollification. Thus
+$w_{k,\varepsilon}\in H_0^1(D)$.
+Continuity of truncation and minimum in $H^1$ gives
+$w_{k,\varepsilon}\to(f-\varepsilon)_+$ as $k\to\infty$ and then
+$(f-\varepsilon)_+\to f$ as $\varepsilon\downarrow0$.
+Applying this to $f=v_+$ and $f=v_-$ proves the localization claim.
+The continuity just used follows from the Sobolev chain rule and the
+fact that a weak gradient vanishes almost everywhere on a level set.
+For instance, the identity $\min(f,h)=(f+h-|f-h|)/2$ reduces
+continuity of the minimum to continuity of absolute value in $H^1$.
+In particular, the maps $v\mapsto v_\pm$ are continuous in $H^1$.
+Functions belonging to the two sign spaces have disjoint supports
+almost everywhere, as do their weak gradients. The sign spaces are
+therefore orthogonal for both $q$ and the $L^2$ inner product.
+\end{proof}
+
+A nodal domain of an eigenfunction is a connected component of its
+nonzero set. Its restriction, with a suitable sign, is a positive first
+Dirichlet eigenfunction on that component. This follows from
+Lemma~\ref{lem:parts}, the decomposition of $H_0^1$ over the connected
+components of an open set, and the weak eigenvalue equation.
+
+The next lemma controls the eigenvalues when a nodal restriction is a
+ball ground state. The trial functions use the full second eigenspace
+of the ball and the first spherical harmonics on the adjacent annulus.
+Only the consequence at index five is needed in
+Section~\ref{sec:fourth}.
+
+\begin{lemma}\label{lem:ball}
+Let $u$ be a sign-changing Dirichlet eigenfunction on a bounded domain
+$\Omega$, with eigenvalue $a$. Suppose that on one nodal domain its
+restriction, extended by zero, agrees up to a nonzero constant with the
+first eigenfunction of a ball. Then
+\[
+ \lambda_{2N+2}(\Omega)<C_Na.
+\]
+\end{lemma}
+
+\begin{proof}
+Translate the ball to the origin, choose the sign of $u$, and put
+\[
+ \nu:=N/2-1,\qquad
+ R:=\frac{j_{\nu,1}}{\sqrt a},\qquad
+ R':=\frac{j_{\nu,2}}{\sqrt a}.
+\]
+The function $\Phi(x):=c|x|^{-\nu}J_\nu(\sqrt a\,|x|)$
+has a real analytic extension at the origin. Choose $c$ so that it
+agrees with $u$ on the given nodal domain. Interior analyticity and
+connectedness give $u=\Phi$ throughout $\Omega$.
+
+Let $B:=B_R(0)$ and $A:=\{R<|x|<R'\}$. Since $u$ changes sign,
+a path in $\Omega$ from the given nodal domain to a negative point
+meets $A$. On $A$, the quotient of the zero extension $\widetilde u$
+by $\Phi$ belongs to $H^1_{\mathrm{loc}}(A)$ and takes only the values
+zero and one almost everywhere. Its weak gradient therefore vanishes.
+The annulus is connected for $N\ge2$, and the quotient equals one on
+a nonempty open subset. Hence $\widetilde u=\Phi$ almost everywhere
+on $A$.
+
+For $\eta\in C_c^\infty(A)$, the smooth multiplier $\eta/\Phi$ on
+its support, extended by zero, maps $u$ to a function whose zero
+extension is $\eta$. The same argument applies on $B$, using the
+assumed ball ground state. By density,
+\[
+ H_0^1(A)\subset H_0^1(\Omega),\qquad
+ H_0^1(B)\subset H_0^1(\Omega).
+\]
+Write $r=|x|$ and $\theta=x/r$ for $x\ne0$. Spherical harmonics
+are restrictions to the unit sphere of homogeneous harmonic
+polynomials. Put $d:=N-1$ and $t:=\lambda_2(B)=C_Na$.
+If $f(r)Y(\theta)$ is a second ball eigenfunction, with $Y$ a
+spherical harmonic of degree one, the radial function
+$x\mapsto f(|x|)$ belongs to $H_0^1(B)$. Separation of variables
+and the Rayleigh principle give
+\[
+ t=
+ \frac{\int_0^R\bigl((f')^2+d f^2/r^2\bigr)r^d\,dr}
+      {\int_0^R f^2r^d\,dr}
+ >a+\frac d{R^2}.
+\]
+Here $q[f(|\cdot|)]\ge a\norm{f(|\cdot|)}_2^2$, and
+$r^{-2}>R^{-2}$ in the ball.
+
+The positive function $\psi:=-\Phi|_A$ is the first eigenfunction
+of $A$, with eigenvalue $a$. Let
+\[
+ V_A:=\spanof\{\psi,\psi x_1/r,\ldots,\psi x_N/r\}.
+\]
+These $N+1$ functions belong to $H_0^1(A)$. Orthogonality of the
+constant and degree-one spherical harmonics, for both their
+$L^2$ and Dirichlet inner products, shows that
+\[
+ \sup_{0\ne v\in V_A}\mathcal R(v)
+ =
+ a+d\frac{\int_R^{R'}\psi(r)^2r^{d-2}\,dr}
+          {\int_R^{R'}\psi(r)^2r^d\,dr}
+ <a+\frac d{R^2}<t.
+\]
+Let $V_B$ be the span of the first $N+1$ ball eigenfunctions.
+Its dimension is $N+1$, and every $v\in V_B$ satisfies
+$q[v]\le t\norm{v}_2^2$. The zero-extended spaces $V_A$ and $V_B$
+are orthogonal for both forms, so $V:=V_A\oplus V_B$ has dimension
+$2N+2$ and satisfies the same non-strict estimate. Equality for a
+nonzero vector of $V$ is possible only in the second eigenspace
+of the ball.
+
+If $\lambda_{2N+2}(\Omega)\ge t$, choose a nonzero $v\in V$
+orthogonal to the first $2N+1$ ambient eigenfunctions. The spectral
+expansion gives $\mathcal R(v)\ge\lambda_{2N+2}(\Omega)\ge t$.
+Equality follows, and $v$ is an ambient eigenfunction with
+eigenvalue $t$.
+But $v$ vanishes on the nonempty open set $A\cap\Omega$, contradicting
+unique continuation. This proves the lemma.
+\end{proof}
+
+\section{The fourth consecutive ratio}\label{sec:fourth}
+
+\subsection{Negative directions on the sign sets}
+
+Assume, for the rest of this section,
+that Theorem~\ref{thm:main} fails. Set
+\begin{equation}\label{eq:gap}
+ a:=\lambda_4(\Omega),\qquad
+ b:=\lambda_5(\Omega)\ge C_Na.
+\end{equation}
+Then $b>a>\lambda_1(\Omega)$. Choose real orthonormal eigenfunctions
+$e_1,\ldots,e_4$ for the first four eigenvalues, with $e=e_1>0$, and
+let
+\[
+ S:=\spanof\{e_1,e_2,e_3,e_4\},\qquad
+ P:L^2(\Omega)\longrightarrow S
+\]
+be the orthogonal projection. The gap in \eqref{eq:gap} makes $S$ the
+full spectral subspace below $b$. Write
+\[
+ Q_a(v):=q(v,v)-a\norm{v}_2^2,\qquad
+ \bform(v,w):=q(v,w)-b\ip{v}{w}.
+\]
+For a symmetric bilinear form $\bform$, a subspace is called negative
+if $\bform(v,v)<0$ for each of its nonzero vectors. Its negative index
+$\indminus\bform$ is the largest possible dimension of such a
+subspace. The spectral expansion gives $\indminus\bform=4$:
+the form is negative definite on $S$ and nonnegative on
+$S^\perp\cap H_0^1(\Omega)$. In particular,
+\begin{equation}\label{eq:injective}
+ P\text{ is injective on every negative subspace for }\bform.
+\end{equation}
+
+Let $\Sphere(S):=\{u\in S:\norm{u}_2=1\}$, which is a three-sphere.
+Define
+\[
+ F(u):=Q_a(u_+)-Q_a(u_-),\qquad K:=F^{-1}(0).
+\]
+Lemma~\ref{lem:parts} shows that $F$ is continuous and odd. Moreover,
+\[
+ F(e)=\lambda_1-a<0<F(-e),\qquad
+ Q_a(u_+)+Q_a(u_-)=Q_a(u)\le0\quad(u\in S).
+\]
+Consequently,
+\begin{equation}\label{eq:balance}
+ Q_a(u_+)=Q_a(u_-)=\tfrac12Q_a(u)\le0\quad(u\in K).
+\end{equation}
+Every $u\in K$ changes sign. Otherwise \eqref{eq:balance} would imply
+$Q_a(u)=0$, so $u$ would be an eigenfunction at $a$, orthogonal to
+the positive ground state. A nonzero function of one sign cannot have
+this orthogonality.
+
+\begin{lemma}\label{lem:strict}
+For every $u\in K$,
+\[
+ \lambda_2(D_+(u))<b,\qquad
+ \lambda_2(D_-(u))<b.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:parts}, \eqref{eq:ppw}, and \eqref{eq:balance},
+\begin{equation}\label{eq:chain}
+ \lambda_2(D_\pm(u))
+ \le C_N\lambda_1(D_\pm(u))
+ \le C_N\mathcal R(u_\pm)
+ \le C_Na\le b.
+\end{equation}
+The first-ratio bound applies also to disconnected open sets:
+choose a component supporting the first eigenvalue and use domain
+monotonicity for the second eigenvalue.
+
+If $\lambda_2(D_+(u))=b$, all inequalities in \eqref{eq:chain} are
+equalities. Thus $b=C_Na$ and $Q_a(u_+)=0$.
+Equation~\eqref{eq:balance} implies $Q_a(u)=0$, so $u$ is an
+eigenfunction at $a$. Each of its nodal domains has first eigenvalue
+$a$. There can be only one positive nodal domain, since two would
+give $\lambda_2(D_+(u))=a<b$. The equality case of \eqref{eq:ppw}
+identifies its positive restriction with a ball ground state.
+Lemma~\ref{lem:ball} now gives
+$\lambda_5(\Omega)\le\lambda_{2N+2}(\Omega)<C_Na=b$, a contradiction.
+The negative sign is treated in the same way.
+\end{proof}
+
+For $u\in K$, we also have
+$\bform(u_\pm,u_\pm)\le(a-b)\norm{u_\pm}_2^2<0$.
+These inequalities and the conclusion of Lemma~\ref{lem:strict}
+persist in the following useful form on an open neighborhood
+$\mathcal O$ of $K$ in $\Sphere(S)$:
+\begin{equation}\label{eq:indices}
+ \begin{gathered}
+ u_+\ne0,\quad u_-\ne0,\quad
+ \bform(u_+,u_+)<0,\quad \bform(u_-,u_-)<0,\\
+ \indminus\bigl(\bform|_{H_0^1(D_+(u))}\bigr)
+ =
+ \indminus\bigl(\bform|_{H_0^1(D_-(u))}\bigr)=2.
+ \end{gathered}
+\end{equation}
+To prove this, fix $u_0\in K$. In each sign set choose a negative
+two-dimensional subspace and approximate a basis by compactly
+supported smooth functions, preserving negative definiteness.
+Convergence in the finite-dimensional space $S$ implies uniform
+convergence on compact subsets of $\Omega$. These supports therefore
+remain in the correct sign sets near $u_0$, while continuity of
+truncation preserves negativity of $u_\pm$. Each local negative index
+is at least two. The two sign spaces are $\bform$-orthogonal, and the
+ambient negative index is four, so each local index is exactly two.
+Taking the union of these neighborhoods proves \eqref{eq:indices}.
+This uses fixed compactly supported functions, not continuity of
+eigenfunctions or eigenvalues on varying sign sets.
+We may shrink $\mathcal O$ so that it avoids $e$ and $-e$.
+
+\subsection{A continuous choice on a double cover}
+
+Choose a smooth function close enough to $F$ uniformly on
+$\Sphere(S)$ and subtract a sufficiently small regular value.
+This gives a smooth $h$ such that
+\[
+ h(e)<0<h(-e),\qquad
+ 0\text{ is a regular value of }h,\qquad
+ M:=h^{-1}(0)\subset\mathcal O.
+\]
+Indeed, $|F|$ has a positive minimum on the compact complement of
+$\mathcal O$. Thus sufficiently small approximation and perturbation
+errors keep the zero set inside $\mathcal O$ and preserve the signs
+at the two poles. The set $M$ is a closed smooth surface, oriented as
+the boundary of $\{h<0\}$, and may be disconnected.
+
+Define
+\begin{equation}\label{eq:xi}
+ \xi(u):=
+ \frac{u-\ip{u}{e}e}{\sqrt{1-\ip{u}{e}^2}}
+ \in\Sphere(e^\perp\cap S)\cong\Sphere^2
+ \qquad(u\in M).
+\end{equation}
+For a map from a possibly disconnected closed oriented surface to
+$\Sphere^2$, its degree means the sum of its degrees on the connected
+components. We have
+\begin{equation}\label{eq:degree}
+ \deg\xi=\pm1.
+\end{equation}
+To see this, remove a small ball about $e$ from the compact
+three-manifold $\{h\le0\}$. Its complement avoids both poles, so the
+formula in \eqref{eq:xi} defines a smooth map there. Stokes' theorem,
+applied to the pullback of the area form on $\Sphere^2$, equates the
+degree on $M$ with the degree on the small sphere about $e$, up to
+orientation. On that small sphere, the map is the radial
+identification with $\Sphere(e^\perp\cap S)$ and has degree one.
+We use standard degree theory as in
+\cite[Section~2.2]{Hatcher2002}.
+
+For $u\in M$, let
+\[
+ W(u):=
+ \{v\in H_0^1(D_+(u)):\ \bform(v,u_+)=0\}.
+\]
+Since $\bform(u_+,u_+)<0$, the positive sign space is the
+$\bform$-orthogonal direct sum of $\spanof\{u_+\}$ and $W(u)$.
+By \eqref{eq:indices}, the restriction of $\bform$ to $W(u)$
+has negative index one.
+
+We recall the elementary geometry of such a quadratic form.
+
+\begin{lemma}\label{lem:cone}
+Let $\bform$ be a continuous symmetric bilinear form on a real normed
+space, with negative index one. Its negative vectors form two
+convex connected components. For negative vectors $v,w$, the number
+$\bform(v,w)$ is nonzero, and the vectors belong to the same component
+if and only if $\bform(v,w)<0$.
+\end{lemma}
+
+\begin{proof}
+Fix a negative vector $v_0$ and write each vector uniquely as
+$t v_0+z$, with $\bform(z,v_0)=0$. The form is nonnegative on this
+orthogonal complement; otherwise there would be a negative plane.
+Cauchy--Schwarz for the nonnegative restriction makes
+$z\mapsto\bform(z,z)^{1/2}$ a seminorm. The negative vectors
+are therefore characterized by
+\[
+ \bform(z,z)^{1/2}
+ <|t|\sqrt{-\bform(v_0,v_0)}.
+\]
+The subsets $t>0$ and $t<0$ are convex by the triangle inequality
+for the seminorm $\bform(z,z)^{1/2}$. They are separated by the
+continuous coordinate $t$ and exhaust the negative vectors.
+Cauchy--Schwarz for that seminorm proves the assertion about
+$\bform(v,w)$.
+\end{proof}
+
+There are local continuous negative sections of $W(u)$.
+Fix $u_0\in M$ and a negative vector of $W(u_0)$.
+Approximate it in $H_0^1$ by
+$\eta\in C_c^\infty(D_+(u_0))$ so closely that
+\begin{equation}\label{eq:local-section}
+ \phi_{u_0}(u):=
+ \eta-
+ \frac{\bform(\eta,u_+)}{\bform(u_+,u_+)}u_+
+\end{equation}
+is negative at $u_0$. Near $u_0$, the support of $\eta$ stays in
+$D_+(u)$, and \eqref{eq:local-section} is a continuous negative
+vector in $W(u)$.
+
+Choose finitely many such sections $\phi_j$ on an open cover $U_j$
+of $M$. On an overlap define
+\[
+ s_{jk}(u):=
+ -\operatorname{sgn}\bform(\phi_j(u),\phi_k(u))
+ \in\{1,-1\},
+\]
+where $\operatorname{sgn}$ denotes the sign of a nonzero real number.
+Lemma~\ref{lem:cone} shows that these functions are locally constant
+and satisfy $s_{jk}s_{k\ell}=s_{j\ell}$.
+Define a two-sheeted covering $p:\widetilde M\to M$ by gluing
+$U_j\times\{1,-1\}$ with the identifications
+\[
+ (u,\sigma)_j\sim(u,\sigma s_{jk}(u))_k.
+\]
+A point $\widetilde u$ above $u$ specifies one of the two components
+of the negative cone in $W(u)$: in the $j$th chart it is the component
+containing $\sigma\phi_j(u)$. Thus this construction does not require
+the spaces $W(u)$ to form a vector bundle.
+The cover may be disconnected.
+
+Choose a partition of unity $\{\rho_j\}$ on $M$ with
+$\operatorname{supp}\rho_j\subset U_j$. If $\widetilde u$ has local
+coordinate $(u,\sigma_j)_j$, set
+\[
+ \phi(\widetilde u)
+ :=
+ \sum_j\rho_j(u)\sigma_j\phi_j(u).
+\]
+A summand is understood to be zero outside $p^{-1}(U_j)$; the support
+condition makes this extension continuous. At each point, all vectors
+with positive coefficients lie in the chosen convex negative cone.
+Lemma~\ref{lem:cone} therefore makes their convex combination negative.
+Since $W(u)$ is a linear space, the resulting continuous
+$H_0^1(\Omega)$-valued map satisfies, for $u=p(\widetilde u)$,
+\begin{equation}\label{eq:section}
+ \phi(\widetilde u)\in H_0^1(D_+(u)),\qquad
+ \bform(\phi(\widetilde u),u_+)=0,\qquad
+ \bform(\phi(\widetilde u),\phi(\widetilde u))<0.
+\end{equation}
+
+\subsection{The degree obstruction}
+
+We complete the proof of Theorem~\ref{thm:main} under the contradictory
+assumption \eqref{eq:gap}.
+
+\begin{proof}
+Fix $\widetilde u\in\widetilde M$ and abbreviate
+$u=p(\widetilde u)$ and $\phi=\phi(\widetilde u)$.
+By \eqref{eq:indices}, \eqref{eq:section}, and disjointness of the
+sign sets, the three vectors $u_+,u_-,\phi$ are mutually
+$\bform$-orthogonal and have negative quadratic values.
+Their span is therefore a negative three-dimensional subspace.
+By \eqref{eq:injective},
+\[
+ P\phi\notin L(u):=\spanof\{u,P|u|\}
+ =
+ P\spanof\{u_+,u_-\},\qquad \dim L(u)=2.
+\]
+We construct a vector perpendicular to both $u$ and $e$.
+Set
+\[
+ c:=\ip{u}{|u|},\qquad
+ v:=P|u|-cu,\qquad
+ d:=\ip{v}{e}.
+\]
+Then $v\perp u$, and
+\begin{equation}\label{eq:positive-pairing}
+ d=
+ 2\bigl(
+   \norm{u_-}_2^2\ip{u_+}{e}
+   +\norm{u_+}_2^2\ip{u_-}{e}
+ \bigr)>0.
+\end{equation}
+Indeed, if $r_\pm=\norm{u_\pm}_2^2$ and
+$\alpha_\pm=\ip{u_\pm}{e}$, then $r_++r_-=1$,
+$c=r_+-r_-$, and $\ip{u}{e}=\alpha_+-\alpha_-$.
+Expanding
+$d=\alpha_++\alpha_--c(\alpha_+-\alpha_-)$ proves
+\eqref{eq:positive-pairing}; its strictness follows from $e>0$
+and $u_\pm\ne0$.
+
+Put
+\[
+ x:=P\phi-\ip{P\phi}{u}u,\qquad
+ w:=x-\frac{\ip{x}{e}}{d}v.
+\]
+These vectors depend continuously on $\widetilde u$, and
+$w\perp u,e$. If $w=0$, then $x$ is a multiple of $v$ and hence
+$P\phi\in\spanof\{u,v\}=L(u)$, a contradiction. Thus $w\ne0$.
+The maps
+\[
+ G:=\xi\circ p:\widetilde M\longrightarrow\Sphere^2,
+ \qquad
+ T(\widetilde u):=\frac{w}{\norm{w}_2}
+\]
+are continuous, and $T(\widetilde u)$ is a unit tangent vector to
+$\Sphere^2$ at $G(\widetilde u)$.
+
+Orient $\widetilde M$ by the pullback of the orientation on $M$.
+Every sheet then preserves orientation. By \eqref{eq:degree},
+the total degree satisfies $\deg G=2\deg\xi=\pm2$.
+On the other hand,
+\[
+ H(\widetilde u,t)
+ :=
+ \cos(\pi t)G(\widetilde u)
+ +\sin(\pi t)T(\widetilde u),
+ \qquad 0\le t\le1,
+\]
+is a homotopy in $\Sphere^2$ from $G$ to $-G$.
+The antipodal map of $\Sphere^2$ has degree $-1$, so homotopy
+invariance gives $\deg G=-\deg G$, a contradiction.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{AB1992second}
+M.~S.~Ashbaugh and R.~D.~Benguria,
+A second proof of the Payne--P\'olya--Weinberger conjecture,
+\emph{Comm. Math. Phys.}
+\textbf{147} (1992), no.~1, 181--190.
+\href{https://doi.org/10.1007/BF02099533}
+{doi:10.1007/BF02099533}.
+
+\bibitem{AB1992}
+M.~S.~Ashbaugh and R.~D.~Benguria,
+A sharp bound for the ratio of the first two eigenvalues of
+Dirichlet Laplacians and extensions,
+\emph{Ann. of Math. (2)}
+\textbf{135} (1992), no.~3, 601--628.
+\href{https://doi.org/10.2307/2946578}
+{doi:10.2307/2946578}.
+
+\bibitem{BLL2012}
+R.~D.~Benguria, H.~Linde, and B.~Loewe,
+Isoperimetric inequalities for eigenvalues of the Laplacian and the
+Schr\"odinger operator,
+\emph{Bull. Math. Sci.}
+\textbf{2} (2012), no.~1, 1--56.
+\href{https://doi.org/10.1007/s13373-011-0017-0}
+{doi:10.1007/s13373-011-0017-0}.
+
+\bibitem{BDP2017}
+L.~Brasco and G.~De~Philippis,
+Spectral inequalities in quantitative form,
+in \emph{Shape Optimization and Spectral Theory},
+A.~Henrot (ed.),
+De Gruyter Open, Warsaw, 2017, pp.~201--281.
+\href{https://doi.org/10.1515/9783110550887-007}
+{doi:10.1515/9783110550887-007}.
+
+\bibitem{Chiti1982}
+G.~Chiti,
+A reverse H\"older inequality for the eigenfunctions of linear second
+order elliptic operators,
+\emph{Z. Angew. Math. Phys.}
+\textbf{33} (1982), no.~1, 143--148.
+\href{https://doi.org/10.1007/BF00948319}
+{doi:10.1007/BF00948319}.
+
+\bibitem{Chiti1983}
+G.~Chiti,
+A bound for the ratio of the first two eigenvalues of a membrane,
+\emph{SIAM J. Math. Anal.}
+\textbf{14} (1983), no.~6, 1163--1167.
+\href{https://doi.org/10.1137/0514090}
+{doi:10.1137/0514090}.
+
+\bibitem{Hatcher2002}
+A.~Hatcher,
+\emph{Algebraic Topology},
+Cambridge University Press, Cambridge, 2002.
+\url{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}.
+
+\bibitem{KS2020}
+M.~Keller and M.~Schwarz,
+Courant's nodal domain theorem for positivity preserving forms,
+\emph{J. Spectr. Theory}
+\textbf{10} (2020), no.~1, 271--309.
+\href{https://doi.org/10.4171/JST/292}
+{doi:10.4171/JST/292}.
+
+\end{thebibliography}
+\end{document}
